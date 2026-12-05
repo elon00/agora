@@ -1,12 +1,9 @@
+-- Grounded in agora (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def agoraUnitCostWei : Nat := 100000
+def agoraMaxCap : Nat := 10000
+def agoraDecimals : Nat := 18
+inductive AgoraErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
